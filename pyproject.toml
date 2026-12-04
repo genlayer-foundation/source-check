@@ -1,0 +1,27 @@
+[project]
+name = "source-check"
+version = "0.1.0"
+description = "SourceCheck: a GenLayer intelligent contract that judges whether a web page can settle a specific claim."
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "genlayer-test>=0.30.2",
+  "pytest",
+  "cloudpickle",
+  "pillow",
+  "pycryptodome",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests/direct"]
+addopts = "-ra -p no:cacheprovider"
+filterwarnings = [
+  # A nondet block that cannot be pickled fails on a real node; make it fail here too.
+  "error:.*not picklable:RuntimeWarning",
+]

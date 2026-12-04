@@ -1,0 +1,7 @@
+# genlayer-test reads this file even in direct mode. Direct-mode tests need no network.
+networks:
+  default: localnet
+  localnet:
+
+paths:
+  contracts: contracts
